@@ -1,6 +1,9 @@
 @startuml classi-harness
 skinparam classAttributeIconSize 0
 hide empty members
+' Classi più vicine, così la figura è più stretta e il testo più grande
+skinparam nodesep 20
+skinparam ranksep 30
 title Harness agentico
 
 class Client <<SDK>>
@@ -58,12 +61,16 @@ class JsonlLogger {
   + registra(evento : EventoLog) : void
 }
 
+' Disposizione (solo grafica, il significato delle relazioni non cambia):
+' un trattino o un punto solo mettono ConfermaUtente accanto a Cli e
+' JsonlLogger accanto ad Agent; [norank]: la freccia verso ConfermaUtente
+' non sposta le classi.
 Cli ..> Agent
-Cli ..|> ConfermaUtente
+Cli .|> ConfermaUtente
 Agent --> ModelProvider
 Agent --> McpToolClient
-Agent --> ConfermaUtente
-Agent --> JsonlLogger
-OllamaProvider ..|> ModelProvider
+Agent -[norank]-> ConfermaUtente
+Agent -> JsonlLogger
+ModelProvider <|.. OllamaProvider
 McpToolClient --> Client
 @enduml

@@ -1,6 +1,9 @@
 @startuml classi-server
 skinparam classAttributeIconSize 0
 hide empty members
+' Classi e tool più vicini, così la figura è più stretta e il testo più grande
+skinparam nodesep 20
+skinparam ranksep 30
 title Server MCP e back-end
 
 class McpServer <<SDK>>
@@ -47,16 +50,23 @@ package "Back-end" {
   class ErroreDominio
 }
 
-RecallMcpServer --> McpServer
+' Disposizione (solo grafica, il significato delle relazioni non cambia):
+' - un trattino solo: McpServer accanto a RecallMcpServer;
+' - i tool di sola lettura in una riga, i due di scrittura (<|---) in quella sotto;
+' - il back-end (---->) sotto i tool, centrato con due collegamenti nascosti;
+' - [norank]: la freccia "gestisce" non sposta le classi.
+RecallMcpServer -> McpServer
 RecallMcpServer o-- "6" RecallTool
 RecallTool <|-- AppuntamentiDaConfermare
-RecallTool <|-- RegistraEsitoContatto
+RecallTool <|--- RegistraEsitoContatto
 RecallTool <|-- SlotLiberi
 RecallTool <|-- ProponiCandidati
-RecallTool <|-- RiassegnaSlot
+RecallTool <|--- RiassegnaSlot
 RecallTool <|-- VerificaTempiAttesa
-RecallTool --> RecallRepository
+RecallTool ----> RecallRepository
 RecallRepository ..> SoglieAttesa
 RecallRepository ..> ErroreDominio : lancia
-RecallMcpServer ..> ErroreDominio : gestisce
+RecallMcpServer .[norank].> ErroreDominio : gestisce
+SlotLiberi -[hidden]-> RecallRepository
+ProponiCandidati -[hidden]-> RecallRepository
 @enduml
